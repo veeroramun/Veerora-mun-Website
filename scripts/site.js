@@ -100,8 +100,8 @@ document.addEventListener('keydown',event=>{
   }
 })();
 
-/* Keep the public committee navigation focused on the currently announced committee. */
+/* Keep the public committee navigation focused on the revealed committees. */
 document.querySelectorAll('.committee-nav-dropdown a').forEach(link=>{
  const href=link.getAttribute('href')||'';
- if(['deadlock-parliament.html','fate-of-olympus.html','atomic-policy-1945.html','unga-specpol.html','unsc.html','ipl-auction.html'].some(file=>href.endsWith(file)))link.remove();
+ if(['fate-of-olympus.html','unsc.html','ipl-auction.html'].some(file=>href.endsWith(file)))link.remove();
 });

@@ -623,17 +623,17 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 .sec-roster-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:11px}
 .sec-roster-head .eyebrow{font-size:.57rem;letter-spacing:.21em}
 .sec-roster-hint{font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:#8fa293}
-.sec-roster-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.sec-roster-card{display:flex;align-items:center;gap:13px;min-width:0;padding:8px 13px 8px 8px;border:1px solid rgba(201,167,91,.22);background:rgba(255,255,255,.022);color:#dfe7dd;transition:border-color .3s ease,background .3s ease,transform .3s ease,box-shadow .3s ease}
+.sec-roster-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sec-roster-card{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px 8px 8px;border:1px solid rgba(201,167,91,.22);background:rgba(255,255,255,.022);color:#dfe7dd;transition:border-color .3s ease,background .3s ease,transform .3s ease,box-shadow .3s ease}
 .sec-roster-card:hover{border-color:rgba(201,167,91,.62);background:rgba(201,167,91,.07);transform:translateY(-2px)}
 .sec-roster-card.active{border-color:var(--gold);background:linear-gradient(120deg,rgba(201,167,91,.2),rgba(201,167,91,.04));box-shadow:inset 3px 0 0 var(--gold)}
-.sec-roster-thumb{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;border:1px solid rgba(201,167,91,.55);background:#0b2b20}
+.sec-roster-thumb{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;border:1px solid rgba(201,167,91,.55);background:#0b2b20}
 .sec-roster-thumb img{width:100%;height:100%;object-fit:cover}
 .sec-roster-thumb.is-emblem img{object-fit:contain;padding:5px}
 .sec-roster-meta{display:grid;gap:1px;min-width:0}
 .sec-roster-meta b{font:700 .62rem var(--sans);color:var(--gold);letter-spacing:.14em}
-.sec-roster-meta strong{font:500 1.04rem/1.15 var(--serif);color:var(--gold-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sec-roster-meta small{font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:#9cad9f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-roster-meta strong{font:500 .99rem/1.15 var(--serif);color:var(--gold-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-roster-meta small{font-size:.51rem;letter-spacing:.14em;text-transform:uppercase;color:#9cad9f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Profile features */
 .secretariat-profiles{padding:clamp(42px,6vw,82px) 0 112px;background:linear-gradient(180deg,#041f16,#031a12)}
