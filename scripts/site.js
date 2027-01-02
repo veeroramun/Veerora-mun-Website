@@ -73,6 +73,33 @@ document.addEventListener('keydown',event=>{
   }
 });
 
+/* Shared Phase I polish: scroll progress bar, header state and scroll reveal. */
+(()=>{
+  const bar=document.createElement('div');
+  bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+  const header=document.querySelector('.site-header');
+  let raf=false;
+  const paint=()=>{
+    raf=false;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    bar.style.transform='scaleX('+p+')';
+    if(header)header.classList.toggle('scrolled',window.scrollY>12);
+  };
+  const onScroll=()=>{if(!raf){raf=true;window.requestAnimationFrame(paint);}};
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  paint();
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+    }),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>{if(!el.classList.contains('visible'))observer.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+  }
+})();
+
 /* Keep the public committee navigation focused on the currently announced committee. */
 document.querySelectorAll('.committee-nav-dropdown a').forEach(link=>{
  const href=link.getAttribute('href')||'';
