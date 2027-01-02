@@ -9,3 +9,12 @@ insert into public.committees (code, name, description, is_active) values
   ('UNSC', 'United Nations Security Council', 'Swift & Powerful Action.', false),
   ('IPL', 'Indian Premier League Auction', 'Where Legends Are Made.', false)
 on conflict (code) do update set name = excluded.name, description = excluded.description, is_active = excluded.is_active;
+
+-- Public read for the website reveal toggle (admin portal -> committees.is_active)
+drop policy if exists "committees: public read" on public.committees;
+create policy "committees: public read" on public.committees
+for select to anon, authenticated using (true);
+drop policy if exists "committees: super admin write" on public.committees;
+create policy "committees: super admin write" on public.committees
+for all to authenticated using (public.is_super_admin()) with check (public.is_super_admin());
+grant select on public.committees to anon;

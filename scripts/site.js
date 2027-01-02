@@ -100,8 +100,8 @@ document.addEventListener('keydown',event=>{
   }
 })();
 
-/* Keep the public committee navigation focused on the revealed committees. */
-document.querySelectorAll('.committee-nav-dropdown a').forEach(link=>{
- const href=link.getAttribute('href')||'';
- if(['fate-of-olympus.html','unsc.html','ipl-auction.html'].some(file=>href.endsWith(file)))link.remove();
-});
+/* Mark the tab as already inside the site so the home intro is skipped on internal navigation. */
+try{
+  let p=location.pathname.replace(/index\.html$/i,'').replace(/\/+$/,'');
+  if(p!=='')sessionStorage.setItem('veerora-intra','1');
+}catch(e){}

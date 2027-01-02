@@ -749,3 +749,124 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 .vp-post-media-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--vp-line)}
 .vp-post-media-preview{width:110px;height:68px;border-radius:6px;overflow:hidden;background:#041e15;flex:none}
 .vp-post-media-preview img,.vp-post-media-preview video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ==========================================================================
+   VEERORA 2027 — master polish layer
+   Rounded buttons, refined surfaces, richer depth and a calmer gold system.
+   ========================================================================== */
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--deep)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#04160f}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#b9954b,#8a6c30);border-radius:999px;border:2px solid #04160f}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#d5b15d,#a8853e)}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:6px}
+
+/* ---------- Every button on the site: fully rounded corners ---------- */
+button,.button,.nav-cta,input[type="submit"],input[type="button"],input[type="reset"],.committee-open,.filter-chip,.menu,.nav-dropdown-toggle,.modal-close,.to-top,.portal-button,.vp-action,.vp-nav button,.vp-side-foot a,.vp-side-foot button,.clear-btn{border-radius:999px!important}
+button,.button,.nav-cta,.portal-button,.vp-action{position:relative;isolation:isolate;overflow:hidden}
+.button{border-color:rgba(234,217,173,.55);background:linear-gradient(135deg,#e6c87d 0%,#d5b15d 48%,#b9923f 100%);color:#04150e;font-weight:700;letter-spacing:.13em;box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .28s cubic-bezier(.2,.7,.25,1),box-shadow .28s ease,background .28s ease,color .28s ease}
+.button:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(0,0,0,.34),0 0 0 1px rgba(234,217,173,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.button:active{transform:translateY(-1px)}
+.button.secondary{border-color:rgba(234,217,173,.55);background:linear-gradient(135deg,rgba(213,177,93,.12),rgba(213,177,93,.04));color:var(--gold-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.button.secondary:hover{background:linear-gradient(135deg,#e6c87d,#c9a453);color:#04150e}
+.button:focus-visible,.menu:focus-visible,.portal-button:focus-visible,.vp-action:focus-visible{outline:2px solid #f1e2b8;outline-offset:3px}
+button{cursor:pointer}
+.committee-open{border:1px solid var(--gold-line);background:rgba(213,177,93,.08);padding:9px 16px;color:var(--gold-soft);transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease}
+.committee-feature:hover .committee-open,.committee-open:hover{background:linear-gradient(135deg,#e6c87d,#c9a453);border-color:transparent;color:#04150e;transform:translateX(2px)}
+.committee-coming-soon:hover .committee-open{background:rgba(213,177,93,.08);color:var(--gold-soft);border-color:var(--gold-line);transform:none}
+.filter-chip{padding:9px 16px;font-weight:600;letter-spacing:.09em;transition:all .25s ease}
+.filter-chip:hover,.filter-chip.active{background:linear-gradient(135deg,#e6c87d,#c9a453);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.menu{padding:10px 18px;background:rgba(213,177,93,.08)}
+.nav-dropdown-toggle{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 2px}
+.modal-close{display:grid;place-items:center;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease}
+.modal-close:hover{background:var(--gold);color:var(--deep);transform:rotate(90deg)}
+.to-top{border-radius:999px!important;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+
+/* ---------- Header and navigation ---------- */
+.site-header{background:linear-gradient(180deg,rgba(3,27,18,.98),rgba(4,31,21,.92));border-bottom:1px solid rgba(213,177,93,.22)}
+.site-header.scrolled{box-shadow:0 14px 40px rgba(0,0,0,.35);backdrop-filter:blur(18px)}
+.brand img{filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.nav-links a{position:relative;padding:6px 0;transition:color .22s ease}
+.nav-links a:not(.nav-dropdown a):after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:center;transition:transform .28s ease}
+.nav-links a:hover:after,.nav-links a[aria-current=page]:after{transform:scaleX(1)}
+.nav-dropdown{border-radius:14px!important;border:1px solid rgba(213,177,93,.32);background:linear-gradient(160deg,#0a3122,#03170f);box-shadow:0 26px 60px rgba(0,0,0,.5);padding:10px;overflow:hidden}
+.nav-dropdown a{padding:10px 14px;border-radius:10px;letter-spacing:.06em;transition:background .2s ease,color .2s ease;white-space:normal}
+.nav-dropdown a:hover{background:rgba(213,177,93,.12);color:var(--gold-soft)}
+
+/* ---------- Section rhythm and headings ---------- */
+.section{padding:clamp(76px,9vw,118px) 0}
+.eyebrow{letter-spacing:.26em;font-weight:600}
+.section-title{letter-spacing:-.015em}
+.section-title em{color:var(--gold);font-style:italic}
+.leaf-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(213,177,93,.4),transparent)}
+.page-hero{position:relative;background:radial-gradient(ellipse at 82% 18%,rgba(213,177,93,.15),transparent 36%),radial-gradient(ellipse at 8% 90%,rgba(23,92,62,.4),transparent 42%),linear-gradient(130deg,#02170f 0%,#08301f 55%,#041e15 100%)}
+.page-hero:before{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(213,177,93,.55),transparent)}
+.page-hero h1{letter-spacing:-.02em;text-shadow:0 18px 44px rgba(0,0,0,.35)}
+.page-hero .lead{color:#d7e0d7}
+
+/* ---------- Surfaces, cards and panels ---------- */
+.committee-feature,.committee-panel,.committee-aside,.contact-panel,.why-card,.teaser-award,.prize-card,.registration-tile,.post-card,.card,.principle,.pathway-card,.portal-card,.resource-card,.faq-item,.application-card,.contact-card{border-radius:16px!important}
+.committee-feature{box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.committee-feature:hover,.committee-feature:focus-visible{box-shadow:0 26px 52px rgba(0,0,0,.36),0 0 0 1px rgba(234,217,173,.25)}
+.committee-poster{transition:transform .6s cubic-bezier(.2,.7,.25,1),filter .4s ease}
+.committee-feature:hover .committee-poster{transform:scale(1.035);filter:saturate(1.08) brightness(1.03)}
+.committee-card-body{position:relative}
+.committee-feature:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);z-index:2}
+.committee-feature{position:relative}
+.committee-panel{padding:clamp(24px,3vw,38px);background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));box-shadow:0 16px 40px rgba(0,0,0,.14)}
+.committee-panel h2{color:var(--gold-soft)}
+.committee-aside{background:linear-gradient(165deg,#0a3525,#041c13);box-shadow:0 20px 46px rgba(0,0,0,.2)}
+.committee-aside a{transition:color .2s ease,transform .2s ease}
+.committee-aside a:hover{color:#fff;transform:translateX(2px)}
+.why-card{transition:transform .3s ease,border-color .3s ease,background .3s ease,box-shadow .3s ease}
+.why-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 44px rgba(0,0,0,.24)}
+.teaser-award:hover,.prize-card:hover{box-shadow:0 28px 60px rgba(0,0,0,.38)}
+.registration-tile{border-radius:20px!important;overflow:hidden}
+.registration-tile:after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.tile-action{transition:color .2s ease,letter-spacing .2s ease}
+.registration-tile:hover .tile-action{color:#fff;letter-spacing:.02em}
+.contact-panel{box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.faq-pending,.faq-contact{border-radius:18px}
+.post-card{border-radius:16px!important}
+.post-article{border-radius:18px!important;box-shadow:0 34px 90px rgba(0,0,0,.45)}
+.post-hero{border-bottom:1px solid rgba(6,43,29,.12)}
+
+/* ---------- Forms and inputs ---------- */
+input,select,textarea{font-family:var(--sans)}
+.field input,.field select,.field textarea,.contact-field input,.contact-field select,.contact-field textarea,.vp-input,.vp-select,.vp-textarea,.login-form input,.committee-search{border-radius:12px!important}
+.committee-search{border-radius:999px!important;padding:0 20px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.field input:focus,.field select:focus,.field textarea:focus,.contact-field input:focus,.contact-field select:focus,.contact-field textarea:focus,.vp-input:focus,.vp-select:focus,.vp-textarea:focus{outline:0;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(213,177,93,.2)}
+
+/* ---------- Home hero and ticker ---------- */
+.home-hero{background:radial-gradient(ellipse at 50% 30%,rgba(35,111,72,.5),transparent 42%),radial-gradient(ellipse at 82% 80%,rgba(213,177,93,.1),transparent 36%),linear-gradient(160deg,#02170f 0%,#072b1d 55%,#031810 100%)}
+.home-hero-logo{filter:drop-shadow(0 18px 40px rgba(0,0,0,.45)) drop-shadow(0 0 30px rgba(213,177,93,.12))}
+.home-hero h1{text-shadow:0 20px 50px rgba(0,0,0,.4)}
+.home-hero-motto{text-shadow:0 0 34px rgba(213,177,93,.25)}
+.ticker{background:linear-gradient(90deg,#03180f,#0a3122 50%,#03180f)}
+.ticker-track span{color:var(--gold-soft)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:radial-gradient(ellipse at 15% 0%,rgba(20,74,50,.35),transparent 40%),linear-gradient(180deg,#031b12,#020f09);border-top:1px solid rgba(213,177,93,.26)}
+.footer-grid a{transition:color .2s ease,padding-left .2s ease}
+.footer-grid a:hover{color:var(--gold-soft);padding-left:4px}
+.footer-social a{transition:background .25s ease,color .25s ease,border-color .25s ease}
+.footer-social a:hover{background:rgba(213,177,93,.14);color:#fff}
+
+/* ---------- Reveal-on-scroll refinement ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.25,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- Coming-soon pages ---------- */
+.minimal-coming-page{background:radial-gradient(ellipse at 50% 38%,#0b3020 0%,#04160e 44%,#020b07 80%)}
+.minimal-coming-logo{filter:drop-shadow(0 18px 44px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(213,177,93,.16))}
+.minimal-coming-content h1{font-family:var(--display);letter-spacing:.04em;color:var(--gold-soft);margin:12px 0 10px}
+.minimal-coming-copy{color:#c4cfc5!important;font-family:var(--sans)!important;font-size:.95rem!important;letter-spacing:.04em!important;text-transform:none!important}
+.minimal-coming-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+
+/* ---------- Committee reveal states ---------- */
+.committee-soon-view{display:block}
+[data-committee-full][hidden],.committee-soon-view[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}}

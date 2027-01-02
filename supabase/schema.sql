@@ -243,6 +243,10 @@ create policy "profiles: super admin update" on public.profiles
 for update to authenticated using (public.is_super_admin()) with check (public.is_super_admin());
 
 -- committees
+drop policy if exists "committees: public read" on public.committees;
+create policy "committees: public read" on public.committees
+for select to anon, authenticated using (true);
+
 drop policy if exists "committees: active staff read" on public.committees;
 create policy "committees: active staff read" on public.committees
 for select to authenticated using (public.is_active_staff());
@@ -405,6 +409,7 @@ grant insert (name, email, topic, message) on public.contact_messages to anon;
 grant insert (full_name, email, phone, institution, academic_level, preferred_department, experience, affiliations, discovery_source, cv_storage_key)
   on public.secretariat_applications to anon;
 grant select on public.cms_pages to anon;
+grant select on public.committees to anon;
 
 revoke execute on function public.is_active_staff() from anon, public;
 revoke execute on function public.is_super_admin() from anon, public;
