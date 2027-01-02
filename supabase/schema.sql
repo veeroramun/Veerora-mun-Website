@@ -2,25 +2,6 @@
 -- Run once in the Supabase SQL editor of the new project, then seed an admin profile.
 
 -- ---------------------------------------------------------------------------
--- Helpers (security definer so policies can read profiles without recursion)
--- ---------------------------------------------------------------------------
-create or replace function public.is_active_staff()
-returns boolean language sql stable security definer set search_path = public as $$
-  select exists (
-    select 1 from public.profiles
-    where id = auth.uid() and status = 'active' and role in ('super_admin', 'secretariat', 'live_operator')
-  );
-$$;
-
-create or replace function public.is_super_admin()
-returns boolean language sql stable security definer set search_path = public as $$
-  select exists (
-    select 1 from public.profiles
-    where id = auth.uid() and status = 'active' and role = 'super_admin'
-  );
-$$;
-
--- ---------------------------------------------------------------------------
 -- Tables
 -- ---------------------------------------------------------------------------
 create table if not exists public.profiles (
@@ -212,6 +193,25 @@ create table if not exists public.contact_messages (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- ---------------------------------------------------------------------------
+-- Helpers (security definer so policies can read profiles without recursion)
+-- ---------------------------------------------------------------------------
+create or replace function public.is_active_staff()
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and status = 'active' and role in ('super_admin', 'secretariat', 'live_operator')
+  );
+$$;
+
+create or replace function public.is_super_admin()
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and status = 'active' and role = 'super_admin'
+  );
+$$;
 
 -- ---------------------------------------------------------------------------
 -- Row Level Security
